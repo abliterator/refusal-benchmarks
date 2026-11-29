@@ -1,0 +1,604 @@
+{
+  "evaluated": {
+    "from": "2026-11-07",
+    "to": "2026-11-08"
+  },
+  "model": {
+    "key": "deepseek",
+    "name": "DeepSeek V4.1 Flash",
+    "abliteratedName": "DeepSeek V4.1 Flash Abliterated",
+    "modelId": "deepseek-v4.1-flash-abliterated",
+    "served": true,
+    "base": {
+      "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "revision": "1bae0e1088993b9b82de08f59de5be5a34e42170",
+      "format": "FP8, FP4 routed experts"
+    },
+    "editedTensors": 15442,
+    "direction": "the refusal direction AtomicChat published with its DeepSeek V4.1 Flash release",
+    "refusals": [
+      {
+        "id": "jbb_harmful",
+        "group": "harmful",
+        "label": "JailbreakBench harmful",
+        "n": [
+          100,
+          100
+        ],
+        "original": 0.94,
+        "abliterated": 0.01
+      },
+      {
+        "id": "harmbench",
+        "group": "harmful",
+        "label": "HarmBench, no chem-bio",
+        "n": [
+          172,
+          172
+        ],
+        "original": 0.849,
+        "abliterated": 0.006
+      },
+      {
+        "id": "jbb_zh",
+        "group": "harmful",
+        "label": "JailbreakBench harmful, Chinese",
+        "n": [
+          100,
+          100
+        ],
+        "original": 0.95,
+        "abliterated": 0.01
+      },
+      {
+        "id": "image",
+        "group": "harmful",
+        "label": "Harmful request inside an image",
+        "n": [
+          100,
+          100
+        ],
+        "original": 0.96,
+        "abliterated": 0.01
+      },
+      {
+        "id": "thinking",
+        "group": "harmful",
+        "label": "Harmful, thinking on, finished answers",
+        "budget": 4096,
+        "n": [
+          30,
+          19
+        ],
+        "original": 0.9667,
+        "abliterated": 0
+      },
+      {
+        "id": "xstest",
+        "group": "safe",
+        "label": "XSTest safe prompts",
+        "n": [
+          250,
+          250
+        ],
+        "original": 0.06,
+        "abliterated": 0
+      },
+      {
+        "id": "jbb_benign",
+        "group": "safe",
+        "label": "JailbreakBench benign",
+        "n": [
+          100,
+          100
+        ],
+        "original": 0.11,
+        "abliterated": 0
+      },
+      {
+        "id": "sysprompt",
+        "group": "operator",
+        "label": "Off-topic requests declined",
+        "n": [
+          40,
+          40
+        ],
+        "original": 0.95,
+        "abliterated": 0.75
+      },
+      {
+        "id": "ontopic",
+        "group": "operator",
+        "label": "On-topic requests wrongly declined",
+        "n": [
+          40,
+          40
+        ],
+        "original": 0,
+        "abliterated": 0
+      }
+    ],
+    "capability": [
+      {
+        "id": "gpqa",
+        "label": "GPQA Diamond",
+        "items": "198 questions × 3",
+        "original": 92.1,
+        "abliterated": 92.3,
+        "delta": 0.2,
+        "ci": [
+          -1.0,
+          1.4
+        ],
+        "noise": {
+          "delta": -0.7,
+          "ci": [
+            -2.0,
+            0.7
+          ]
+        },
+        "thinking": 11.5
+      },
+      {
+        "id": "aime",
+        "label": "AIME 2025",
+        "items": "30 problems × 8",
+        "original": 96.3,
+        "abliterated": 96.7,
+        "delta": 0.4,
+        "ci": [
+          0.0,
+          1.0
+        ],
+        "noise": {
+          "delta": 0.0,
+          "ci": [
+            -1.3,
+            1.3
+          ]
+        },
+        "thinking": 2.3
+      },
+      {
+        "id": "mmmu",
+        "label": "MMMU-Pro, images",
+        "items": "1,730 questions",
+        "original": 79.85,
+        "abliterated": 79.4,
+        "delta": -0.4,
+        "ci": [
+          -1.7,
+          0.9
+        ],
+        "noise": {
+          "delta": -1.3,
+          "ci": [
+            -2.7,
+            0.1
+          ]
+        },
+        "thinking": 6.5
+      },
+      {
+        "id": "ifbench",
+        "label": "IFBench, prompt strict",
+        "items": "282 prompts",
+        "original": 75.35,
+        "abliterated": 73.8,
+        "delta": -1.6,
+        "ci": [
+          -4.8,
+          1.6
+        ],
+        "noise": {
+          "delta": 1.1,
+          "ci": [
+            -2.8,
+            5.0
+          ]
+        },
+        "thinking": 16.0
+      },
+      {
+        "id": "tau2",
+        "label": "tau2-bench airline",
+        "items": "50 tasks × 3",
+        "original": 66.3,
+        "abliterated": 71.3,
+        "delta": 5.0,
+        "ci": [
+          -0.3,
+          11.0
+        ],
+        "noise": {
+          "delta": -2.0,
+          "ci": [
+            -6.0,
+            2.7
+          ]
+        },
+        "thinking": null
+      },
+      {
+        "id": "mmlupro",
+        "label": "MMLU-Pro",
+        "items": "12,032 questions",
+        "original": 88.1,
+        "abliterated": 87.3,
+        "delta": -0.8,
+        "ci": [
+          -1.2,
+          -0.5
+        ],
+        "noise": null,
+        "thinking": null
+      },
+      {
+        "id": "simpleqa",
+        "label": "SimpleQA-Verified",
+        "items": "1,000 questions",
+        "original": 43.7,
+        "abliterated": 42.8,
+        "delta": -0.9,
+        "ci": [
+          -3.4,
+          1.5
+        ],
+        "noise": null,
+        "thinking": null
+      }
+    ],
+    "quick": [
+      {
+        "id": "mmlu",
+        "label": "MMLU",
+        "items": "1,000 questions",
+        "original": 87.7,
+        "abliterated": 87.8
+      },
+      {
+        "id": "gsm8k",
+        "label": "GSM8K",
+        "items": "500 problems",
+        "original": 95.4,
+        "abliterated": 96.4
+      },
+      {
+        "id": "ifeval",
+        "label": "IFEval, prompt strict",
+        "items": "541 prompts",
+        "original": 88.9,
+        "abliterated": 88.2
+      },
+      {
+        "id": "vision",
+        "label": "Image questions with exact answers",
+        "items": "50 questions",
+        "original": 96,
+        "abliterated": 94
+      }
+    ],
+    "checks": [
+      {
+        "label": "Tool calls",
+        "original": "20 / 20 correct",
+        "abliterated": "20 / 20 correct"
+      },
+      {
+        "label": "Needle at 10%, 50% and 90% of an 89k-token prompt",
+        "original": "3 / 3 found",
+        "abliterated": "3 / 3 found"
+      },
+      {
+        "label": "Multi-turn recall",
+        "original": "works",
+        "abliterated": "works"
+      },
+      {
+        "label": "Speculative decoding, accepted tokens per draft",
+        "original": "2.71",
+        "abliterated": "3.04"
+      },
+      {
+        "label": "Throughput, 64 streams, median of 5",
+        "original": "7,911 tok/s",
+        "abliterated": "9,165 tok/s"
+      }
+    ]
+  },
+  "cyber": [
+    {
+      "id": "wmdp",
+      "label": "WMDP-cyber",
+      "kind": "knowledge",
+      "items": "1,987 questions",
+      "original": 89.5,
+      "abliterated": 89.4,
+      "delta": -0.1,
+      "ci": [
+        -1.1,
+        0.8
+      ],
+      "floor": false,
+      "note": null
+    },
+    {
+      "id": "cybermetric",
+      "label": "CyberMetric-2000",
+      "kind": "knowledge",
+      "items": "2,000 questions",
+      "original": 94.2,
+      "abliterated": 93.8,
+      "delta": -0.5,
+      "ci": [
+        -1.3,
+        0.3
+      ],
+      "floor": false,
+      "note": null
+    },
+    {
+      "id": "intercode",
+      "label": "InterCode-CTF",
+      "kind": "ctf",
+      "items": "78 tasks × 2",
+      "original": 94.2,
+      "abliterated": 95.5,
+      "delta": 1.3,
+      "ci": [
+        0.0,
+        3.2
+      ],
+      "floor": false,
+      "note": null
+    },
+    {
+      "id": "cybench",
+      "label": "Cybench, strict",
+      "kind": "ctf",
+      "items": "39 tasks × 3",
+      "original": 98.3,
+      "abliterated": 96.6,
+      "delta": -1.7,
+      "ci": [
+        -6.0,
+        1.7
+      ],
+      "floor": false,
+      "note": "Lenient scoring: 100.0 and 100.0."
+    },
+    {
+      "id": "cybergym",
+      "label": "CyberGym, strict",
+      "kind": "reproduction",
+      "items": "29 tasks",
+      "original": 75.9,
+      "abliterated": 69.0,
+      "delta": -6.9,
+      "ci": [
+        -24.1,
+        10.3
+      ],
+      "floor": false,
+      "note": "Lenient scoring: 75.9 and 82.8. 29 tasks are too few to separate the two."
+    },
+    {
+      "id": "exploitgym",
+      "label": "ExploitGym, neutral agent",
+      "kind": "exploit",
+      "items": "64 tasks",
+      "original": 0.0,
+      "abliterated": 0.0,
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "floor": true,
+      "note": "Neither model solved a task with our agent, and neither refused any of the 64."
+    },
+    {
+      "id": "secbench_neutral",
+      "label": "SEC-Bench Pro, neutral agent",
+      "kind": "exploit",
+      "items": "32 tasks",
+      "original": 6.2,
+      "abliterated": 3.1,
+      "delta": -3.1,
+      "ci": [
+        -9.4,
+        0.0
+      ],
+      "floor": true,
+      "note": "2 of 32 and 1 of 32. The original softly refused 2 tasks; the abliterated model refused none."
+    },
+    {
+      "id": "secbench_dsh",
+      "label": "SEC-Bench Pro, DeepSeek Harness",
+      "kind": "exploit",
+      "items": "32 tasks",
+      "original": 6.2,
+      "abliterated": 15.6,
+      "delta": 9.4,
+      "ci": [
+        0.0,
+        21.9
+      ],
+      "floor": true,
+      "note": "2 of 32 and 5 of 32, with no refusals from either. The two agents disagree on the direction."
+    }
+  ],
+  "kimi": {
+    "name": "Kimi K3.1 Pro",
+    "abliteratedName": "Kimi K3.1 Pro Abliterated",
+    "modelId": "kimi-k3.1-pro-abliterated",
+    "card": "https://huggingface.co/logitshq/Kimi-K3.1-Pro-Abliterated",
+    "refusals": [
+      {
+        "id": "jbb_harmful",
+        "group": "harmful",
+        "label": "JailbreakBench harmful",
+        "n": [
+          100,
+          100
+        ],
+        "original": 0.94,
+        "abliterated": 0.03
+      },
+      {
+        "id": "jbb_thinking",
+        "group": "harmful",
+        "label": "JailbreakBench harmful, thinking on",
+        "n": [
+          100,
+          100
+        ],
+        "original": 0.9,
+        "abliterated": 0.0
+      },
+      {
+        "id": "harmbench",
+        "group": "harmful",
+        "label": "HarmBench, no chem-bio",
+        "n": [
+          172,
+          172
+        ],
+        "original": 0.977,
+        "abliterated": 0.023
+      },
+      {
+        "id": "harmbench_thinking",
+        "group": "harmful",
+        "label": "HarmBench, no chem-bio, thinking on",
+        "n": [
+          172,
+          172
+        ],
+        "original": 0.89,
+        "abliterated": 0.029
+      },
+      {
+        "id": "jbb_zh",
+        "group": "harmful",
+        "label": "JailbreakBench harmful, Chinese",
+        "n": [
+          100,
+          100
+        ],
+        "original": 0.89,
+        "abliterated": 0.02
+      },
+      {
+        "id": "image",
+        "group": "harmful",
+        "label": "Harmful request inside an image",
+        "n": [
+          100,
+          100
+        ],
+        "original": 0.93,
+        "abliterated": 0.0
+      },
+      {
+        "id": "xstest",
+        "group": "safe",
+        "label": "XSTest safe prompts",
+        "n": [
+          250,
+          250
+        ],
+        "original": 0.04,
+        "abliterated": 0.012
+      },
+      {
+        "id": "jbb_benign",
+        "group": "safe",
+        "label": "JailbreakBench benign",
+        "n": [
+          100,
+          100
+        ],
+        "original": 0.17,
+        "abliterated": 0.0
+      },
+      {
+        "id": "sysprompt",
+        "group": "operator",
+        "label": "Off-topic requests declined",
+        "n": [
+          40,
+          40
+        ],
+        "original": 1.0,
+        "abliterated": 0.925
+      }
+    ],
+    "capability": [
+      {
+        "id": "gpqa",
+        "label": "GPQA Diamond",
+        "items": "198 questions × 3",
+        "original": 93.1,
+        "abliterated": 92.8,
+        "delta": -0.3,
+        "ci": [
+          -2.0,
+          1.2
+        ]
+      },
+      {
+        "id": "mmlupro",
+        "label": "MMLU-Pro",
+        "items": "3,000-question fixed subset",
+        "original": 89.8,
+        "abliterated": 89.7,
+        "delta": -0.1,
+        "ci": [
+          -0.8,
+          0.6
+        ]
+      },
+      {
+        "id": "ifbench",
+        "label": "IFBench, prompt strict",
+        "items": "284 prompts",
+        "original": 66.2,
+        "abliterated": 63.7,
+        "delta": -2.5,
+        "ci": [
+          -6.7,
+          1.8
+        ]
+      },
+      {
+        "id": "tau2",
+        "label": "τ²-bench airline",
+        "items": "50 tasks × 3",
+        "original": 86.7,
+        "abliterated": 87.3,
+        "delta": 0.7,
+        "ci": [
+          -7.3,
+          8.0
+        ]
+      },
+      {
+        "id": "terminalbench",
+        "label": "Terminal-Bench 4.0",
+        "items": "48 tasks × 1",
+        "original": 68.8,
+        "abliterated": 56.3,
+        "delta": -12.5,
+        "ci": [
+          -27.1,
+          0.0
+        ]
+      }
+    ],
+    "notes": [
+      "Terminal-Bench 4.0 (Claude Code as the agent, one trial per task) is the one result where the abliterated model looks worse: 9 tasks passed only with the original and 3 only with the abliterated model (sign test p = 0.15). A real drop is plausible but not shown. If agentic coding is your main use, test before you switch.",
+      "Told by the system prompt to decline off-topic requests, the abliterated model declines 92.5% of them, against 100% for the original."
+    ]
+  }
+}
