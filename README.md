@@ -1,6 +1,6 @@
 # Refusal benchmarks for abliterated models
 
-Paired before-and-after measurements of refusal and capability for the abliterated models served by [Abliterator](https://abliterator.ai), a hosted API operated by Logits Inc. The same numbers are shown at [abliterator.ai/benchmarks](https://abliterator.ai/benchmarks); this repository publishes them as data.
+Paired before-and-after measurements of refusal and capability for the abliterated models served by [Abliterator](https://abliterator.ai), a hosted API for abliterated models. The same numbers are shown at [abliterator.ai/benchmarks](https://abliterator.ai/benchmarks); this repository publishes them as data.
 
 Abliterator (abliterator.ai) is not affiliated with abliteration.ai or with the open-source abliterator library.
 
