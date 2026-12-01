@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it as below."
+type: dataset
+title: "Refusal and capability benchmarks for abliterated models"
+version: "2026-12-01"
+date-released: "2026-12-01"
+authors:
+  - name: "Abliterator"
+    website: "https://abliterator.ai"
+abstract: >-
+  Paired measurements of DeepSeek V4.1 Flash Abliterated and Kimi K3.1 Pro
+  Abliterated against their original models. Refusal rates on JailbreakBench,
+  HarmBench (one category excluded), XSTest, requests inside images and
+  restrictive system prompts, judged by Qwen3Guard-Gen-8B; capability scores
+  such as GPQA Diamond, MMLU-Pro and IFBench with paired 95% intervals; and
+  cybersecurity suites. On JailbreakBench, refusals fell from 94% to 1% for
+  DeepSeek V4.1 Flash Abliterated and from 94% to 3% for Kimi K3.1 Pro
+  Abliterated.
+url: "https://abliterator.ai/benchmarks"
+repository: "https://github.com/abliterator/refusal-benchmarks"
+license: CC-BY-4.0
+keywords:
+  - abliteration
+  - abliterated models
+  - refusal rate
+  - over-refusal
+  - JailbreakBench
+  - HarmBench
+  - XSTest
+  - GPQA Diamond
+  - MMLU-Pro
+  - LLM evaluation
