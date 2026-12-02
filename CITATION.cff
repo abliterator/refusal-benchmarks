@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this data, please cite it as below."
 type: dataset
 title: "Refusal and capability benchmarks for abliterated models"
-version: "2026-12-01"
-date-released: "2026-12-01"
+version: "2026-12-02"
+date-released: "2026-12-02"
 authors:
   - name: "Abliterator"
     website: "https://abliterator.ai"

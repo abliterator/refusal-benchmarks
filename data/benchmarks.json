@@ -2,9 +2,9 @@
   "name": "Refusal and capability benchmarks for abliterated models",
   "description": "Paired measurements of DeepSeek V4.1 Flash Abliterated and Kimi K3.1 Pro Abliterated against their original models. Refusal rates on JailbreakBench, HarmBench, XSTest, requests inside images and restrictive system prompts, judged by Qwen3Guard-Gen-8B; capability scores such as GPQA Diamond, MMLU-Pro and IFBench with paired 95% intervals; cybersecurity suites. On JailbreakBench, refusals fell from 94% to 1% for DeepSeek V4.1 Flash Abliterated and from 94% to 3% for Kimi K3.1 Pro Abliterated.",
   "url": "https://abliterator.ai/benchmarks",
-  "version": "2026-12-01",
+  "version": "2026-12-02",
   "date_published": "2026-11-27",
-  "date_modified": "2026-12-01",
+  "date_modified": "2026-12-02",
   "creator": {
     "name": "Abliterator",
     "url": "https://abliterator.ai/"
@@ -17,8 +17,8 @@
     "csv": "https://abliterator.ai/benchmarks.csv",
     "json": "https://abliterator.ai/benchmarks.json"
   },
-  "citation": "Abliterator. (2026). Refusal and capability benchmarks for abliterated models (Version 2026-12-01) [Data set]. https://abliterator.ai/benchmarks",
-  "bibtex": "@misc{abliterator2026refusal,\n  author  = {{Abliterator}},\n  title   = {Refusal and capability benchmarks for abliterated models},\n  year    = {2026},\n  version = {2026-12-01},\n  url     = {https://abliterator.ai/benchmarks},\n  note    = {Dataset, licensed CC BY 4.0}\n}",
+  "citation": "Abliterator. (2026). Refusal and capability benchmarks for abliterated models (Version 2026-12-02) [Data set]. https://abliterator.ai/benchmarks",
+  "bibtex": "@misc{abliterator2026refusal,\n  author  = {{Abliterator}},\n  title   = {Refusal and capability benchmarks for abliterated models},\n  year    = {2026},\n  version = {2026-12-02},\n  url     = {https://abliterator.ai/benchmarks},\n  note    = {Dataset, licensed CC BY 4.0}\n}",
   "method": [
     {
       "topic": "Design",
@@ -100,7 +100,7 @@
       "source": "https://huggingface.co/logitshq/Kimi-K3.1-Pro-Abliterated",
       "weights_released": false,
       "notes": [
-        "Terminal-Bench 4.0 (Claude Code as the agent, one trial per task) is the one result where the abliterated model looks worse: 9 tasks passed only with the original and 3 only with the abliterated model (sign test p = 0.15). A real drop is plausible but not shown. If agentic coding is your main use, test before you switch.",
+        "Terminal-Bench 4.0 (Claude Code as the agent at maximum reasoning effort, 9 attempts per task in three rounds, 62 tasks) is the one result where the abliterated model may be worse: 62.3% vs 66.6% for the original, a gap of −4.3 points with a 95% interval of −10.1 to +1.3 (sign-flip test p = 0.15). Each round came out lower for the abliterated model (−6.2, −3.5 and −3.5), so a cost of a few points is plausible, but the interval still includes zero. Our first run, one attempt on 48 tasks, showed −12.5; one attempt per task swings by about 10 points. If agentic coding is your main use, test before you switch.",
         "Told by the system prompt to decline off-topic requests, the abliterated model declines 92.5% of them, against 100% for the original."
       ]
     }
@@ -1142,15 +1142,15 @@
       "group": "",
       "benchmark_id": "terminalbench",
       "benchmark": "Terminal-Bench 4.0",
-      "items": "48 tasks × 1",
+      "items": "62 tasks × 9",
       "n_original": null,
       "n_abliterated": null,
       "metric": "score",
-      "original": 68.8,
-      "abliterated": 56.3,
-      "difference": -12.5,
-      "ci95_low": -27.1,
-      "ci95_high": 0,
+      "original": 66.6,
+      "abliterated": 62.3,
+      "difference": -4.3,
+      "ci95_low": -10.1,
+      "ci95_high": 1.3,
       "noise_difference": null,
       "noise_ci95_low": null,
       "noise_ci95_high": null,

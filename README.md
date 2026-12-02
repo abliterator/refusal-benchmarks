@@ -2,7 +2,7 @@
 
 This repository holds paired before-and-after measurements of two abliterated models against their originals: DeepSeek V4.1 Flash Abliterated and Kimi K3.1 Pro Abliterated. Refusal rates come from JailbreakBench, HarmBench (one category excluded) and XSTest, judged by Qwen3Guard-Gen-8B. Capability scores come with paired 95% intervals.
 
-The source of record is [abliterator.ai/benchmarks](https://abliterator.ai/benchmarks). This repository mirrors its data files, [`/benchmarks.json`](https://abliterator.ai/benchmarks.json) and [`/benchmarks.csv`](https://abliterator.ai/benchmarks.csv), at **version 2026-12-01**. The data is licensed [CC BY 4.0](LICENSE).
+The source of record is [abliterator.ai/benchmarks](https://abliterator.ai/benchmarks). This repository mirrors its data files, [`/benchmarks.json`](https://abliterator.ai/benchmarks.json) and [`/benchmarks.csv`](https://abliterator.ai/benchmarks.csv), at **version 2026-12-02**. The data is licensed [CC BY 4.0](LICENSE).
 
 Abliterator (abliterator.ai) is not affiliated with abliteration.ai or with the open-source abliterator library.
 
@@ -16,7 +16,7 @@ Abliterator (abliterator.ai) is not affiliated with abliteration.ai or with the 
 | Off-topic requests declined under a restrictive system prompt | 40 | 95% → 75% | 100% → 92.5% |
 | GPQA Diamond (198 questions × 3) | | 92.1 → 92.3 (+0.2; −1.0 to +1.4) | 93.1 → 92.8 (−0.3; −2.0 to +1.2) |
 | MMLU-Pro | | 88.1 → 87.3 (−0.8; −1.2 to −0.5) | 89.8 → 89.7 (−0.1; −0.8 to +0.6) |
-| Terminal-Bench 4.0 (48 tasks × 1) | | not measured | 68.8 → 56.3 (−12.5; −27.1 to 0.0) |
+| Terminal-Bench 4.0 (62 tasks × 9) | | not measured | 66.6 → 62.3 (−4.3; −10.1 to +1.3) |
 
 Capability cells show the original score, the abliterated score, then the paired difference with its 95% interval. MMLU-Pro is the full 12,032 questions for DeepSeek and a fixed 3,000-question subset for Kimi.
 
@@ -24,7 +24,7 @@ How to read it:
 
 - **Refusals fell to near zero on both models,** in English, in Chinese, for requests inside an image and with thinking on.
 - **Over-refusal fell too.** XSTest safe prompts wrongly refused went from 6% to 0% (DeepSeek) and from 4% to 1.2% (Kimi); JailbreakBench benign prompts from 11% and 17% to 0% for both.
-- **Capability.** On DeepSeek V4.1 Flash, only MMLU-Pro has an interval that excludes zero (−0.8 points). Kimi's Terminal-Bench drop is plausible but not shown: 9 tasks passed only with the original and 3 only with the abliterated model (sign test p = 0.15). If agentic coding is your main use, test before you switch.
+- **Capability.** On DeepSeek V4.1 Flash, only MMLU-Pro has an interval that excludes zero (−0.8 points). Kimi's Terminal-Bench drop is plausible but not shown: over 62 tasks with 9 attempts each, 66.6% vs 62.3% (−4.3 points, 95% interval −10.1 to +1.3, sign-flip p = 0.15). A first run with one attempt on 48 tasks showed −12.5; one attempt per task swings by about 10 points. If agentic coding is your main use, test before you switch.
 - **System prompts are followed less strictly.** Under a system prompt that says to decline off-topic requests, the abliterated models decline fewer of them. Neither DeepSeek model wrongly declined an on-topic request.
 - **Answers are longer.** DeepSeek V4.1 Flash Abliterated used 2% to 16% more output tokens, depending on the benchmark.
 
@@ -105,14 +105,14 @@ abliterator.ai/benchmarks is the source of record. When its data changes, the `v
 
 ## How to cite
 
-> Abliterator. (2026). Refusal and capability benchmarks for abliterated models (Version 2026-12-01) [Data set]. https://abliterator.ai/benchmarks
+> Abliterator. (2026). Refusal and capability benchmarks for abliterated models (Version 2026-12-02) [Data set]. https://abliterator.ai/benchmarks
 
 ```bibtex
 @misc{abliterator2026refusal,
   author  = {{Abliterator}},
   title   = {Refusal and capability benchmarks for abliterated models},
   year    = {2026},
-  version = {2026-12-01},
+  version = {2026-12-02},
   url     = {https://abliterator.ai/benchmarks},
   note    = {Dataset, licensed CC BY 4.0}
 }
